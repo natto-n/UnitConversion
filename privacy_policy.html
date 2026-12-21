@@ -1,400 +1,346 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>プライバシーポリシー / Privacy Policy</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --accent: #4A90E2;
-      --accent-light: #e8f1fb;
-      --text: #1a1a2e;
-      --text-secondary: #5a6070;
-      --bg: #f7f9fc;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --radius: 16px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.8;
-      min-height: 100vh;
-    }
-
-    /* ── ヘッダー ── */
-    header {
-      background: linear-gradient(135deg, var(--accent) 0%, #2563c7 100%);
-      padding: 60px 24px 48px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    header::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    }
-    header .icon {
-      font-size: 48px;
-      margin-bottom: 16px;
-      display: block;
-      animation: float 3s ease-in-out infinite;
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-    header h1 {
-      font-size: clamp(22px, 5vw, 32px);
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: -0.3px;
-    }
-    header p.subtitle {
-      color: rgba(255,255,255,0.8);
-      font-size: 14px;
-      margin-top: 8px;
-    }
-
-    /* ── 言語切替 ── */
-    .lang-toggle {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      padding: 20px 24px 0;
-    }
-    .lang-btn {
-      padding: 8px 20px;
-      border: 2px solid var(--accent);
-      border-radius: 999px;
-      background: transparent;
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-      font-family: inherit;
-    }
-    .lang-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
-    .lang-btn:hover:not(.active) {
-      background: var(--accent-light);
-    }
-
-    /* ── メインコンテンツ ── */
-    main {
-      max-width: 760px;
-      margin: 32px auto 60px;
-      padding: 0 20px;
-    }
-
-    .updated-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--accent-light);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 24px;
-    }
-
-    /* ── セクションカード ── */
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 28px 32px;
-      margin-bottom: 16px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-      animation: slideUp 0.4s ease both;
-    }
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .card:nth-child(2) { animation-delay: 0.05s; }
-    .card:nth-child(3) { animation-delay: 0.10s; }
-    .card:nth-child(4) { animation-delay: 0.15s; }
-    .card:nth-child(5) { animation-delay: 0.20s; }
-    .card:nth-child(6) { animation-delay: 0.25s; }
-    .card:nth-child(7) { animation-delay: 0.30s; }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    .card-icon {
-      width: 40px; height: 40px;
-      background: var(--accent-light);
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-    .card h2 {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .card p, .card li {
-      font-size: 15px;
-      color: var(--text-secondary);
-      line-height: 1.85;
-    }
-    .card ul {
-      padding-left: 20px;
-      margin-top: 8px;
-    }
-    .card li { margin-bottom: 6px; }
-
-    .highlight-box {
-      background: var(--accent-light);
-      border-left: 3px solid var(--accent);
-      padding: 14px 18px;
-      border-radius: 0 10px 10px 0;
-      margin-top: 12px;
-      font-size: 14px;
-      color: var(--accent);
-      font-weight: 500;
-    }
-
-    /* ── 連絡先カード ── */
-    .contact-card {
-      background: linear-gradient(135deg, var(--accent) 0%, #2563c7 100%);
-      border-radius: var(--radius);
-      padding: 28px 32px;
-      margin-bottom: 16px;
-      text-align: center;
-      color: #fff;
-    }
-    .contact-card h2 { color: #fff; font-size: 18px; margin-bottom: 8px; }
-    .contact-card p  { color: rgba(255,255,255,0.85); font-size: 14px; margin-bottom: 16px; }
-    .contact-card a {
-      display: inline-block;
-      background: rgba(255,255,255,0.2);
-      color: #fff;
-      text-decoration: none;
-      padding: 10px 24px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 14px;
-      border: 1px solid rgba(255,255,255,0.3);
-      transition: background 0.2s;
-    }
-    .contact-card a:hover { background: rgba(255,255,255,0.3); }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: var(--text-secondary);
-      font-size: 13px;
-    }
-
-    /* ── 言語切替ロジック ── */
-    [data-lang="en"] { display: none; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プライバシーポリシー | 単位変換アプリ – Natto Apps</title>
+  <link rel="canonical" href="https://natto-n.github.io/UnitConversion/privacy_policy.html">
+  <meta name="theme-color" content="#f6f8f5">
+  <link rel="icon" href="/loft/natto.svg" type="image/svg+xml">
+  <link rel="preload" href="/loft/dm-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/loft/site.css">
+  <link rel="stylesheet" href="/loft/docs/help.css">
+  <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("natto-color")==="night")document.documentElement.dataset.theme="night"}catch{}</script>
+  <script defer src="/loft/docs/help.js"></script>
 </head>
-<body>
-
-<header>
-  <span class="icon">🔒</span>
-  <h1 data-lang="ja">プライバシーポリシー</h1>
-  <h1 data-lang="en" style="display:none">Privacy Policy</h1>
-  <!-- ↓ アプリ名を変更してください -->
-  <p class="subtitle" data-lang="ja">単位変換アプリ</p>
-  <p class="subtitle" data-lang="en" style="display:none">Unit Converter App</p>
-</header>
-
-<div class="lang-toggle">
-  <button class="lang-btn active" onclick="setLang('ja')">日本語</button>
-  <button class="lang-btn" onclick="setLang('en')">English</button>
-</div>
-
-<main>
-  <div class="updated-badge">
-    📅 <span data-lang="ja">最終更新：2026年5月17日</span>
-       <span data-lang="en" style="display:none">Last Updated: May 17, 2026</span>
-  </div>
-
-  <!-- 1. はじめに -->
-  <div class="card">
-    <div class="card-header">
-      <div class="card-icon">📋</div>
-      <!-- ↓ セクションタイトル -->
-      <h2 data-lang="ja">はじめに</h2>
-      <h2 data-lang="en" style="display:none">Introduction</h2>
+<body id="top" class="doc privacy" data-title-en="Privacy Policy | Unit Converter App – Natto Apps">
+  <a href="#main" class="skip" data-ja="本文へ移動" data-en="Skip to content">本文へ移動</a>
+  <header>
+    <div class="wrap head">
+      <a class="identity" href="/" aria-label="Natto Apps ホーム"><img src="/loft/natto.svg" alt="" width="43" height="43">Natto Apps</a>
+      <nav aria-label="メイン" id="menu">
+        <a href="/#apps"><span data-ja="アプリ一覧" data-en="Apps">アプリ一覧</span></a>
+        <a href="/#about"><span data-ja="プロフィール" data-en="About">プロフィール</span></a>
+        <a href="/#contact"><svg class="ic ic-mail" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.4 6.4 12 13l8.6-6.6M4.8 5h14.4A1.8 1.8 0 0 1 21 6.8v10.4a1.8 1.8 0 0 1-1.8 1.8H4.8A1.8 1.8 0 0 1 3 17.2V6.8A1.8 1.8 0 0 1 4.8 5Z"></path></svg><span data-ja="お問い合わせ" data-en="Contact">お問い合わせ</span></a>
+      </nav>
+      <div class="settings">
+        <button type="button" class="icon-button" id="theme" aria-label="夜の景色に切り替える"><svg class="ic ic-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.6 14.7A9 9 0 0 1 9.3 3.4a9.1 9.1 0 1 0 11.3 11.3Z"></path></svg><svg class="ic ic-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M19 5l-1.4 1.4M5 19l1.4-1.4M19 19l-1.4-1.4"></path></svg></button>
+        <button type="button" class="icon-button" id="menuToggle" aria-expanded="false" aria-controls="menu" aria-label="メニューを開く"><svg class="ic ic-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"></path></svg><svg class="ic ic-cross" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5.2 5.2 13.6 13.6m0-13.6L5.2 18.8"></path></svg></button>
+      </div>
     </div>
-    <p data-lang="ja">
-      <!-- ↓ 開発者名・アプリ名を変更してください -->
-      本プライバシーポリシーは、<strong>【開発者名】</strong>（以下「当社」）が提供する
-      <strong>「単位変換アプリ」</strong>（以下「本アプリ」）における個人情報の取り扱いについて説明します。
-      本アプリをご利用いただくことで、本ポリシーに同意いただいたものとみなします。
-    </p>
-    <p data-lang="en" style="display:none">
-      This Privacy Policy describes how <strong>[Developer Name]</strong> ("we", "us", or "our")
+  </header>
+  <main id="main">
+  <div class="locale" lang="en" id="en">
+    <div class="hero-help">
+      <div class="wrap doc-hero">
+        <div class="heading">
+          <p class="byline">Unit Converter App</p>
+          <h1>Privacy Policy</h1>
+          <p class="revision"><span>Last Updated: May 17, 2026</span>
+  </p>
+          
+        </div>
+        <img class="object" src="/loft/docs/units.webp" width="672" height="420" alt="" fetchpriority="high">
+      </div>
+      <div class="wrap doc-switch">
+        <div class="links" role="navigation" aria-label="Related pages"><a href="support.html#en">Support</a><a href="privacy_policy.html#en" aria-current="page">Privacy Policy</a></div><a class="langs" lang="ja" hreflang="ja" href="#ja"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c5 4 5 14 0 18C7 17 7 7 12 3Z"></path></svg>日本語</a>
+      </div>
+    </div>
+    <div class="wrap doc-content" id="body-en">
+      <aside class="directory-help" aria-label="On this page">
+        <details open>
+          <summary>On this page</summary>
+          <ul><li class=""><a href="#en-section-1">Introduction</a></li><li class=""><a href="#en-section-2">Information We Collect</a></li><li class=""><a href="#en-section-3">Advertising</a></li><li class=""><a href="#en-section-4">How We Use Information</a></li><li class=""><a href="#en-section-5">Third-Party Sharing</a></li><li class=""><a href="#en-section-6">Children&#x27;s Privacy</a></li><li class=""><a href="#en-section-7">Changes to This Policy</a></li><li class=""><a href="#en-contact">Contact Us</a></li></ul>
+        </details>
+      </aside>
+      <article class="reading"><section class="card" id="en-section-1">
+    
+      
+      
+      
+      <h2>Introduction</h2>
+    
+    
+    <p>
+      This Privacy Policy describes how <strong>Yuma</strong> ("we", "us", or "our")
       handles information in connection with the <strong>Unit Converter App</strong> ("the App").
       By using the App, you agree to the practices described in this policy.
     </p>
-  </div>
+  </section>
 
-  <!-- 2. 収集する情報 -->
-  <div class="card">
-    <div class="card-header">
-      <div class="card-icon">📊</div>
-      <h2 data-lang="ja">収集する情報</h2>
-      <h2 data-lang="en" style="display:none">Information We Collect</h2>
-    </div>
-    <p data-lang="ja">本アプリは、以下の情報を収集する場合があります：</p>
-    <p data-lang="en" style="display:none">The App may collect the following types of information:</p>
+  
+  <section class="card" id="en-section-2">
+    
+      
+      
+      <h2>Information We Collect</h2>
+    
+    
+    <p>The App may collect the following types of information:</p>
     <ul>
-      <li data-lang="ja">広告表示のために、広告IDおよびデバイス情報（Google AdMobが収集）</li>
-      <li data-lang="en" style="display:none">Advertising ID and device information for ad display (collected by Google AdMob)</li>
-      <li data-lang="ja">アプリの利用状況データ（クラッシュレポートなど、匿名化された形式）</li>
-      <li data-lang="en" style="display:none">App usage data (e.g., crash reports, in anonymized form)</li>
+      
+      <li>Advertising ID and device information for ad display (collected by Google AdMob)</li>
+      
+      <li>App usage data (e.g., crash reports, in anonymized form)</li>
     </ul>
-    <div class="highlight-box" data-lang="ja">
-      ✅ 本アプリはユーザーの個人を特定できる情報（氏名・メールアドレス等）を収集しません。
-    </div>
-    <div class="highlight-box" data-lang="en" style="display:none">
+    
+    <div class="highlight-box">
       ✅ The App does not collect personally identifiable information such as names or email addresses.
     </div>
-  </div>
+  </section>
 
-  <!-- 3. 広告について -->
-  <div class="card">
-    <div class="card-header">
-      <div class="card-icon">📢</div>
-      <h2 data-lang="ja">広告について</h2>
-      <h2 data-lang="en" style="display:none">Advertising</h2>
-    </div>
-    <p data-lang="ja">
-      本アプリはGoogle AdMobを使用して広告を表示しています。AdMobはユーザーの興味に合わせた
-      広告を配信するために一部のデータを収集・利用する場合があります。
-      詳細はGoogleの
-      <a href="https://policies.google.com/privacy" target="_blank" style="color:var(--accent)">プライバシーポリシー</a>
-      をご参照ください。
-    </p>
-    <p data-lang="en" style="display:none">
+  
+  <section class="card" id="en-section-3">
+    
+      
+      
+      <h2>Advertising</h2>
+    
+    
+    <p>
       The App uses Google AdMob to display advertisements. AdMob may collect and use certain data
       to serve personalized ads. Please refer to
-      <a href="https://policies.google.com/privacy" target="_blank" style="color:var(--accent)">Google's Privacy Policy</a>
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>
       for more details.
     </p>
-  </div>
+  </section>
 
-  <!-- 4. 情報の利用目的 -->
-  <div class="card">
-    <div class="card-header">
-      <div class="card-icon">🎯</div>
-      <h2 data-lang="ja">情報の利用目的</h2>
-      <h2 data-lang="en" style="display:none">How We Use Information</h2>
-    </div>
+  
+  <section class="card" id="en-section-4">
+    
+      
+      
+      <h2>How We Use Information</h2>
+    
     <ul>
-      <li data-lang="ja">アプリの品質向上・不具合の修正</li>
-      <li data-lang="en" style="display:none">Improving app quality and fixing bugs</li>
-      <li data-lang="ja">広告の表示・最適化</li>
-      <li data-lang="en" style="display:none">Displaying and optimizing advertisements</li>
-      <li data-lang="ja">利用傾向の分析（匿名・集計データのみ）</li>
-      <li data-lang="en" style="display:none">Analyzing usage trends (anonymous and aggregated data only)</li>
+      
+      <li>Improving app quality and fixing bugs</li>
+      
+      <li>Displaying and optimizing advertisements</li>
+      
+      <li>Analyzing usage trends (anonymous and aggregated data only)</li>
     </ul>
-  </div>
+  </section>
 
-  <!-- 5. 第三者への提供 -->
-  <div class="card">
-    <div class="card-header">
-      <div class="card-icon">🤝</div>
-      <h2 data-lang="ja">第三者への情報提供</h2>
-      <h2 data-lang="en" style="display:none">Third-Party Sharing</h2>
-    </div>
-    <p data-lang="ja">
-      当社は、法律に基づく場合または本ポリシーに記載された広告サービス（Google AdMob）を除き、
-      収集した情報を第三者に販売・共有・開示しません。
-    </p>
-    <p data-lang="en" style="display:none">
+  
+  <section class="card" id="en-section-5">
+    
+      
+      
+      <h2>Third-Party Sharing</h2>
+    
+    
+    <p>
       We do not sell, share, or disclose collected information to third parties, except as required
       by law or as described in this policy (e.g., Google AdMob).
     </p>
-  </div>
+  </section>
 
-  <!-- 6. お子様のプライバシー -->
-  <div class="card">
-    <div class="card-header">
-      <div class="card-icon">👶</div>
-      <h2 data-lang="ja">お子様のプライバシー</h2>
-      <h2 data-lang="en" style="display:none">Children's Privacy</h2>
-    </div>
-    <p data-lang="ja">
-      本アプリは13歳未満の方から意図的に個人情報を収集しません。
-      13歳未満のお子様に関する情報が収集されていると判明した場合は、速やかに削除します。
-    </p>
-    <p data-lang="en" style="display:none">
+  
+  <section class="card" id="en-section-6">
+    
+      
+      
+      <h2>Children's Privacy</h2>
+    
+    
+    <p>
       The App does not knowingly collect personal information from children under 13.
       If we learn that such information has been collected, we will promptly delete it.
     </p>
-  </div>
+  </section>
 
-  <!-- 7. ポリシーの変更 -->
-  <div class="card">
-    <div class="card-header">
-      <div class="card-icon">🔄</div>
-      <h2 data-lang="ja">プライバシーポリシーの変更</h2>
-      <h2 data-lang="en" style="display:none">Changes to This Policy</h2>
-    </div>
-    <p data-lang="ja">
-      本ポリシーは予告なく変更される場合があります。変更後のポリシーはこのページに掲載され、
-      掲載時点から効力を生じるものとします。定期的にご確認ください。
-    </p>
-    <p data-lang="en" style="display:none">
+  
+  <section class="card" id="en-section-7">
+    
+      
+      
+      <h2>Changes to This Policy</h2>
+    
+    
+    <p>
       This policy may be updated without prior notice. Changes will be posted on this page
       and take effect upon posting. Please review this page periodically.
     </p>
+  </section>
+
+  
+  <section class="reach" id="en-contact">
+    
+    <h2>Contact Us</h2>
+    
+    <p>For questions about this policy, please visit our support page.</p>
+    
+    
+    <a href="support.html#en">Go to Support Page</a>
+  </section>
+</article>
+    </div>
+    <footer>
+      <div class="wrap end">
+        <a class="sign" href="/"><img src="/loft/natto.svg" alt="" width="29" height="29">© 2026 Yuma</a>
+        <a class="related" href="support.html#en">Support</a>
+        <a class="up" href="#en">Back to top <svg class="ic ic-up" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4M5.5 10.5 12 4l6.5 6.5"></path></svg></a>
+      </div>
+    </footer>
   </div>
+  <div class="locale" lang="ja" id="ja">
+    <div class="hero-help">
+      <div class="wrap doc-hero">
+        <div class="heading">
+          <p class="byline">単位変換アプリ</p>
+          <h1>プライバシーポリシー</h1>
+          <p class="revision"><span>最終更新：2026年5月17日</span>
+       
+  </p>
+          
+        </div>
+        <img class="object" src="/loft/docs/units.webp" width="672" height="420" alt="" fetchpriority="high">
+      </div>
+      <div class="wrap doc-switch">
+        <div class="links" role="navigation" aria-label="関連ページ"><a href="support.html">サポート</a><a href="privacy_policy.html" aria-current="page">プライバシーポリシー</a></div><a class="langs" lang="en" hreflang="en" href="#en"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c5 4 5 14 0 18C7 17 7 7 12 3Z"></path></svg>English</a>
+      </div>
+    </div>
+    <div class="wrap doc-content" id="body-ja">
+      <aside class="directory-help" aria-label="このページの内容">
+        <details open>
+          <summary>このページの内容</summary>
+          <ul><li class=""><a href="#section-1">はじめに</a></li><li class=""><a href="#section-2">収集する情報</a></li><li class=""><a href="#section-3">広告について</a></li><li class=""><a href="#section-4">情報の利用目的</a></li><li class=""><a href="#section-5">第三者への情報提供</a></li><li class=""><a href="#section-6">お子様のプライバシー</a></li><li class=""><a href="#section-7">プライバシーポリシーの変更</a></li><li class=""><a href="#contact">お問い合わせ</a></li></ul>
+        </details>
+      </aside>
+      <article class="reading"><section class="card" id="section-1">
+    
+      
+      
+      <h2>はじめに</h2>
+      
+    
+    <p>
+      
+      本プライバシーポリシーは、<strong>Yuma</strong>（以下「当社」）が提供する
+      <strong>「単位変換アプリ」</strong>（以下「本アプリ」）における個人情報の取り扱いについて説明します。
+      本アプリをご利用いただくことで、本ポリシーに同意いただいたものとみなします。
+    </p>
+    
+  </section>
 
-  <!-- 連絡先 -->
-  <div class="contact-card">
-    <h2 data-lang="ja">お問い合わせ</h2>
-    <h2 data-lang="en" style="display:none">Contact Us</h2>
-    <p data-lang="ja">プライバシーに関するご質問はサポートページよりお問い合わせください。</p>
-    <p data-lang="en" style="display:none">For questions about this policy, please visit our support page.</p>
-    <!-- ↓ サポートページのURLに変更してください -->
-    <a href="support.html" data-lang="ja">サポートページへ</a>
-    <a href="support.html" data-lang="en" style="display:none">Go to Support Page</a>
+  
+  <section class="card" id="section-2">
+    
+      
+      <h2>収集する情報</h2>
+      
+    
+    <p>本アプリは、以下の情報を収集する場合があります：</p>
+    
+    <ul>
+      <li>広告表示のために、広告IDおよびデバイス情報（Google AdMobが収集）</li>
+      
+      <li>アプリの利用状況データ（クラッシュレポートなど、匿名化された形式）</li>
+      
+    </ul>
+    <div class="highlight-box">
+      ✅ 本アプリはユーザーの個人を特定できる情報（氏名・メールアドレス等）を収集しません。
+    </div>
+    
+  </section>
+
+  
+  <section class="card" id="section-3">
+    
+      
+      <h2>広告について</h2>
+      
+    
+    <p>
+      本アプリはGoogle AdMobを使用して広告を表示しています。AdMobはユーザーの興味に合わせた
+      広告を配信するために一部のデータを収集・利用する場合があります。
+      詳細はGoogleの
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
+      をご参照ください。
+    </p>
+    
+  </section>
+
+  
+  <section class="card" id="section-4">
+    
+      
+      <h2>情報の利用目的</h2>
+      
+    
+    <ul>
+      <li>アプリの品質向上・不具合の修正</li>
+      
+      <li>広告の表示・最適化</li>
+      
+      <li>利用傾向の分析（匿名・集計データのみ）</li>
+      
+    </ul>
+  </section>
+
+  
+  <section class="card" id="section-5">
+    
+      
+      <h2>第三者への情報提供</h2>
+      
+    
+    <p>
+      当社は、法律に基づく場合または本ポリシーに記載された広告サービス（Google AdMob）を除き、
+      収集した情報を第三者に販売・共有・開示しません。
+    </p>
+    
+  </section>
+
+  
+  <section class="card" id="section-6">
+    
+      
+      <h2>お子様のプライバシー</h2>
+      
+    
+    <p>
+      本アプリは13歳未満の方から意図的に個人情報を収集しません。
+      13歳未満のお子様に関する情報が収集されていると判明した場合は、速やかに削除します。
+    </p>
+    
+  </section>
+
+  
+  <section class="card" id="section-7">
+    
+      
+      <h2>プライバシーポリシーの変更</h2>
+      
+    
+    <p>
+      本ポリシーは予告なく変更される場合があります。変更後のポリシーはこのページに掲載され、
+      掲載時点から効力を生じるものとします。定期的にご確認ください。
+    </p>
+    
+  </section>
+
+  
+  <section class="reach" id="contact">
+    <h2>お問い合わせ</h2>
+    
+    <p>プライバシーに関するご質問はサポートページよりお問い合わせください。</p>
+    
+    
+    <a href="support.html">サポートページへ</a>
+    
+  </section>
+</article>
+    </div>
+    <footer>
+      <div class="wrap end">
+        <a class="sign" href="/"><img src="/loft/natto.svg" alt="" width="29" height="29">© 2026 Yuma</a>
+        <a class="related" href="support.html">サポート</a>
+        <a class="up" href="#ja">ページ上部へ <svg class="ic ic-up" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4M5.5 10.5 12 4l6.5 6.5"></path></svg></a>
+      </div>
+    </footer>
   </div>
-</main>
-
-<footer>
-  <!-- ↓ 開発者名を変更してください -->
-  <p>© 2026 【開発者名】. All rights reserved.</p>
-</footer>
-
-<script>
-  function setLang(lang) {
-    document.querySelectorAll('[data-lang]').forEach(el => {
-      el.style.display = el.dataset.lang === lang ? '' : 'none';
-    });
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.textContent.trim() === (lang === 'ja' ? '日本語' : 'English'));
-    });
-    document.documentElement.lang = lang;
-  }
-</script>
-
+  </main>
 </body>
 </html>
